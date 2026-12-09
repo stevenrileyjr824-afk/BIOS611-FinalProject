@@ -1,0 +1,111 @@
+---
+title: "Nutrition, Physical Activity, and Weight Status in the United States"
+author: "Steven Riley Jr."
+format:
+  html:
+    embed-resources: true
+    code-copy: false
+---
+
+# Introduction
+
+Obesity and physical inactivity are major public health issues in the U.S. This project looks at how the prevalence of adult obesity varies by state, how it has changed over time, how it differs by gender, and how it is related to physical inactivity. It also uses principal component analysis (PCA) to summarize broader patterns across a range of nutrition, physical activity, and weight indicators.
+
+I went with nutrition, physical activity, and weight status because that was the area I was most interested in from a preventive health and chronic disease perspective. Obesity is linked to a number of other health outcomes, and I was interested in seeing how the patterns varied across states and across different population groups. It also allowed me the opportunity to look at both individual health indicators and the more general patterns relating to physical activity and weight status.
+
+# Dataset
+
+The data are from the CDC Chronic Disease Indicators dataset. It contains 403,984 observations and 34 variables covering a range of chronic disease topics across U.S. states, U.S. territories, and national estimates. The full dataset runs from 2001 to 2016. For this project, the analysis focuses on the topic area "Nutrition, Physical Activity, and Weight Status."
+
+The dataset has a number of different elements in it, including year, location, health topic, indicator question, prevalence value, prevalence type, confidence limits, and demographic breakdowns. The demographic breakdowns include gender and race/ethnicity. The dataset also contains both crude and age-adjusted prevalence estimates.
+
+For the analysis, age-adjusted prevalence estimates were used for the majority of the state-level comparisons so that the differences between states would be less influenced by differences in age distribution. The analysis was restricted to the 50 U.S. states rather than national estimates, the District of Columbia, or U.S. territories when looking at state-level comparisons.
+
+A major strength of the dataset is that it contains a wide range of chronic disease and health behavior indicators across many states and years, enabling a number of different types of comparisons to be made within the same dataset. It also contains demographic strata that can be used to look at differences between population groups. A limitation is that not all indicators are available for all years, and some of the data are based on self-report. There are also multiple estimates of the same indicator, such as crude and age-adjusted prevalence, which need to be filtered appropriately before comparisons are made.
+
+# Methods
+
+The analysis was carried out in R using tidyverse and ggplot2.
+
+For the descriptive analyses, data were filtered to adult obesity and related physical activity indicators. Most state-level analyses used data from 2015, which was the most recent year available for the adult obesity indicator in this dataset.
+
+For the time-trend and gender comparisons, California, Colorado, Mississippi, and North Carolina were selected to provide a range of obesity prevalence levels while keeping the figures readable. Mississippi represented a higher-prevalence state, Colorado and California represented lower-prevalence states, and North Carolina provided a middle-range comparison with local relevance.
+
+Five figures were created:
+
+1. Adult obesity prevalence by state in 2015.
+2. Adult obesity prevalence over time for selected states.
+3. Adult obesity prevalence by gender in selected states.
+4. The relationship between adult obesity and physical inactivity.
+5. A principal component analysis of state nutrition, physical activity, and weight indicators.
+
+In addition to descriptive visualization, methods discussed in the course were applied to the analysis. A simple linear regression trend line was used to look at the relationship between the level of physical inactivity and the level of obesity across states. Principal component analysis was also used to summarize patterns across the various health indicators.
+
+For the PCA, four state-level indicators were used:
+
+- Adult obesity prevalence
+- No leisure-time physical activity
+- Meeting aerobic physical activity guidelines
+- Healthy weight prevalence
+
+The variables were standardized prior to the PCA so that each indicator was on a comparable scale. The first two principal components were then used to plot similarities and differences between states.
+
+# Results
+
+## Figure 1: Adult Obesity Prevalence by State
+
+![](../figures/figure1_obesity_by_state.png)
+
+Adult obesity prevalence varied quite dramatically from state to state in 2015. Louisiana had the highest prevalence of any of the 50 states, with Mississippi and Alabama very close behind. A number of western states, including Colorado and California, had considerably lower prevalence.
+
+## Figure 2: Adult Obesity Prevalence Over Time
+
+![](../figures/figure2_obesity_trend.png)
+
+Obesity prevalence differed across the selected states from 2011 through 2015. Mississippi consistently had the highest prevalence, while Colorado consistently had the lowest. North Carolina showed a gradual increase over the period.
+
+## Figure 3: Adult Obesity Prevalence by Gender
+
+![](../figures/figure3_obesity_gender_2015.png)
+
+Gender differences in the prevalence of obesity were state dependent. In Mississippi and North Carolina, obesity was more prevalent in females than in males. In California and Colorado, it was slightly more prevalent in males.
+
+## Figure 4: Adult Obesity and Physical Inactivity
+
+![](../figures/figure4_obesity_inactivity.png)
+
+States with higher levels of physical inactivity also tended to have higher levels of obesity. The positive regression line suggests an association between physical inactivity and obesity at the state level. This relationship should not be interpreted as causal.
+
+## Figure 5: Principal Component Analysis
+
+![](../figures/figure5_pca_states.png)
+
+The PCA summarized four health indicators across the 50 states. Principal Component 1 explained 82.3% of the total variation, while Principal Component 2 explained 14.7%. Together, the first two components explained approximately 97% of the variation.
+
+PC1 largely represented an overall health pattern. Higher PC1 scores were associated with lower obesity and inactivity and higher aerobic activity and healthy-weight prevalence. States positioned close together on the PCA plot had more similar overall profiles across the four indicators.
+
+# Discussion
+
+The results show real differences in obesity prevalence by state, over time, and by demographic group. Some states were consistently higher than others, while some were consistently lower.
+
+Physical inactivity also seemed to be linked to obesity at the state level. States with higher physical inactivity tended to have higher obesity prevalence. Again, this does not prove that physical inactivity causes obesity, but it does suggest that the two are associated at the state level.
+
+The PCA supported this broader pattern by showing that obesity, inactivity, aerobic activity, and healthy-weight prevalence tended to vary together across states. The majority of the variation across states was accounted for by the first two principal components, particularly PC1.
+
+# Limitations
+
+This analysis has a number of limitations. The data are observational, so any associations should not be interpreted as causal. Some of the indicators are based on self-reported data, which may have some degree of measurement error. The dataset also contains a number of different prevalence types and demographic strata, so some filtering was required to produce comparable state-level estimates.
+
+The primary state-level analyses were based on 2015 data because that was the most recent year of data available for the adult obesity indicator in this dataset. The results therefore do not reflect current levels of obesity. The gender analysis was also limited to a small number of selected states rather than all 50.
+
+# Future Directions
+
+Future work could look at other demographic groups, such as race/ethnicity, or could include more recent years if newer CDC data become available. Other indicators relating to nutrition, physical activity, and chronic disease could also be incorporated.
+
+Another possibility would be to use clustering to identify groups of states with similar health profiles. That would build on the PCA and provide another way to view the differences between states across the various health indicators.
+
+# Conclusion
+
+There was substantial variation in adult obesity prevalence across states. The patterns of obesity varied over time and by gender, and there was a clear relationship between higher levels of physical inactivity and higher levels of obesity.
+
+PCA demonstrated that a number of nutrition, physical activity, and weight indicators could be effectively summarized using just two principal components. Overall, the findings suggest that obesity is part of a wider pattern of state-level differences in physical activity and weight-related health.
