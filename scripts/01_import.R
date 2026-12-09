@@ -1,4 +1,7 @@
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(tidyr)
 
 cdi <- read_csv("data/U.S._Chronic_Disease_Indicators.csv")
 

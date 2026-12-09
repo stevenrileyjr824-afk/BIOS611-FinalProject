@@ -1,4 +1,7 @@
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(tidyr)
 
 source("scripts/01_import.R")
 

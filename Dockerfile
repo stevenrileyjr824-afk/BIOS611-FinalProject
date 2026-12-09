@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Install the R packages used by the analysis
-RUN R -e "install.packages('tidyverse', repos='https://cloud.r-project.org')"
+
 
 # Install Quarto for rendering report.qmd
 RUN curl -L \

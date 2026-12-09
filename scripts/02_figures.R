@@ -1,4 +1,7 @@
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(tidyr)
 
 # Load the data and Figure 1 objects
 source("scripts/01_import.R")
