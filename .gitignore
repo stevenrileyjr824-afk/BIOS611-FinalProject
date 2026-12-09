@@ -2,3 +2,14 @@
 .RData
 .Rproj.user/
 .DS_Store
+
+data/U.S._Chronic_Disease_Indicators.csv
+
+figures/
+output/
+report/report.html
+report/report_files/
+report/report_files_broken/
+
+*.log
+*.tmp
